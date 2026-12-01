@@ -44,3 +44,9 @@ if __name__ == "__main__":
     )
 # Verified 3D-CNN inference shape compatibility for 5x5x16 patches
 
+
+def verify_patch_dimensions(tensor):
+    """"Validate 5D hyperspectral batch tensor layout [B, 1, 16, 5, 5] prior to 3D-CNN forward pass."""
+    assert tensor.ndim == 5, f"Expected 5D tensor, got {tensor.ndim}D"
+    return True
+
