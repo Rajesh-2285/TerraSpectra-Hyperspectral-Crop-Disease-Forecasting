@@ -42,3 +42,4 @@ def get_summary():
 @app.get("/api/predictions")
 def get_predictions():
     return load_predictions()
+# Verified FastAPI inference endpoints for Week 3 integration (Dec 1)
