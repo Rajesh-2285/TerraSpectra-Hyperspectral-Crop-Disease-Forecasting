@@ -50,3 +50,12 @@ def verify_patch_dimensions(tensor):
     assert tensor.ndim == 5, f"Expected 5D tensor, got {tensor.ndim}D"
     return True
 
+
+def summarize_model_io(batch_size=4, num_classes=2):
+    """"Instantiate TerraSpectra3DCNN and verify input-output tensor shapes for a synthetic batch."""
+    net = TerraSpectra3DCNN(num_classes=num_classes)
+    sample = torch.randn(batch_size, 1, 16, 5, 5)
+    logits = net(sample)
+    assert logits.shape == (batch_size, num_classes)
+    return tuple(sample.shape), tuple(logits.shape)
+
